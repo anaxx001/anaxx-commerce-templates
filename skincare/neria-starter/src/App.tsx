@@ -12,10 +12,12 @@ import ContactPage from './pages/ContactPage';
 import PolicyPage from './pages/PolicyPage';
 import NotFoundPage from './pages/NotFoundPage';
 import { ToastProvider } from './context/ToastContext';
+import { CatalogueProvider } from './lib/catalogue';
 
 export default function App() {
   return (
     <ToastProvider>
+      <CatalogueProvider>
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
@@ -32,6 +34,7 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
+      </CatalogueProvider>
     </ToastProvider>
   );
 }

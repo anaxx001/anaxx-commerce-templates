@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getCategoryBySlug, getProductsByCategory, categories } from '../data/products';
+import { useCatalogue } from '../lib/catalogue';
+import { CatalogueGate } from '../components/catalogue/CatalogueStates';
 import ProductCard from '../components/product/ProductCard';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -11,6 +13,7 @@ export default function CategoryPage() {
   const { slug } = useParams<{ slug: string }>();
   const category = slug ? getCategoryBySlug(slug) : undefined;
   const [sort, setSort] = useState<SortKey>('featured');
+  const { products, status, error, reload } = useCatalogue();
 
   usePageMeta({
     title: category ? category.name : 'Category not found',
@@ -35,7 +38,7 @@ export default function CategoryPage() {
       default:
         return [...list].sort((a, b) => Number(b.featured) - Number(a.featured));
     }
-  }, [slug, sort]);
+  }, [slug, sort, products]);
 
   if (!category) {
     return (
@@ -107,19 +110,19 @@ export default function CategoryPage() {
             </div>
           </div>
 
-          {items.length > 0 ? (
+          <CatalogueGate
+            status={status}
+            error={error}
+            reload={reload}
+            isEmpty={products.length === 0}
+            skeletonCount={8}
+          >
             <div className="product-grid">
               {items.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
             </div>
-          ) : (
-            <div className="no-results">
-              <h2 className="no-results__title">No products yet</h2>
-              <p className="no-results__text">This collection is being curated. Explore the full range in the meantime.</p>
-              <Link to="/shop" className="btn btn--primary">Shop all products</Link>
-            </div>
-          )}
+          </CatalogueGate>
         </div>
       </div>
     </>

@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { products, categories, skinConcerns } from '../data/products';
+import { categories, skinConcerns } from '../data/products';
+import { useCatalogue, groupByCategory } from '../lib/catalogue';
+import { CatalogueGate } from '../components/catalogue/CatalogueStates';
 import ProductCard from '../components/product/ProductCard';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -13,6 +15,7 @@ export default function ShopPage() {
   const activeConcern = params.get('concern') || 'all';
   const [sort, setSort] = useState<SortKey>('featured');
   const [query, setQuery] = useState('');
+  const { products, status, error, reload } = useCatalogue();
 
   usePageMeta({
     title: 'Shop All',
@@ -20,6 +23,11 @@ export default function ShopPage() {
     canonicalPath: '/shop',
   });
   useScrollReveal([activeCategory, activeConcern, sort, query]);
+
+  /* Unfiltered shop view: one section per category so a heading never repeats. */
+  const isBrowsingAll =
+    activeCategory === 'all' && activeConcern === 'all' && !query.trim() && sort === 'featured';
+  const grouped = useMemo(() => groupByCategory(products), [products]);
 
   const filtered = useMemo(() => {
     let list = [...products];
@@ -64,7 +72,7 @@ export default function ShopPage() {
         break;
     }
     return list;
-  }, [activeCategory, activeConcern, sort, query]);
+  }, [activeCategory, activeConcern, sort, query, products]);
 
   const setCategory = (slug: string) => {
     const next = new URLSearchParams(params);
@@ -178,7 +186,41 @@ export default function ShopPage() {
             </div>
           </div>
 
-          {filtered.length > 0 ? (
+          <CatalogueGate
+            status={status}
+            error={error}
+            reload={reload}
+            isEmpty={products.length === 0}
+            skeletonCount={8}
+          >
+          {filtered.length > 0 && isBrowsingAll ? (
+            <div className="shop-groups">
+              {grouped.map((group) => (
+                <section
+                  className="shop-group"
+                  key={group.slug}
+                  aria-labelledby={`shop-group-${group.slug}`}
+                >
+                  <div className="shop-group__head">
+                    <h2 className="shop-group__title" id={`shop-group-${group.slug}`}>
+                      {group.label}
+                    </h2>
+                    <Link to={`/shop?category=${group.slug}`} className="link-arrow">
+                      View {group.label.toLowerCase()}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </Link>
+                  </div>
+                  <div className="product-grid">
+                    {group.products.map((p) => (
+                      <ProductCard key={p.id} product={p} />
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          ) : filtered.length > 0 ? (
             <div className="product-grid">
               {filtered.map((p) => (
                 <ProductCard key={p.id} product={p} />
@@ -197,6 +239,7 @@ export default function ShopPage() {
               )}
             </div>
           )}
+          </CatalogueGate>
         </div>
       </div>
     </>

@@ -1,16 +1,20 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { getProductBySlug, getRelatedProducts } from '../data/products';
+import { getRelatedProducts } from '../data/products';
+import { useCatalogue } from '../lib/catalogue';
+import { CatalogueError, CatalogueSkeleton } from '../components/catalogue/CatalogueStates';
 import { formatPrice } from '../utils/currency';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { usePageMeta } from '../hooks/usePageMeta';
 import ProductCard from '../components/product/ProductCard';
+import { getProductOrderLink } from '../utils/whatsapp';
 
 export default function ProductPage() {
   const { slug } = useParams<{ slug: string }>();
-  const product = slug ? getProductBySlug(slug) : undefined;
+  const { products, status, error, reload } = useCatalogue();
+  const product = slug ? products.find((p) => p.slug === slug) : undefined;
   const { addItem } = useCart();
   const { showToast } = useToast();
 
@@ -44,9 +48,27 @@ export default function ProductPage() {
   });
   useScrollReveal([slug, activeImage]);
 
-  const related = useMemo(() => (product ? getRelatedProducts(product, 4) : []), [product]);
+  const related = useMemo(() => (product ? getRelatedProducts(product, 4) : []), [product, products]);
 
   if (!product) {
+    if (status === 'loading') {
+      return (
+        <div className="shop-layout">
+          <div className="container">
+            <CatalogueSkeleton count={2} />
+          </div>
+        </div>
+      );
+    }
+    if (status === 'error') {
+      return (
+        <div className="shop-layout">
+          <div className="container">
+            <CatalogueError message={error} onRetry={reload} />
+          </div>
+        </div>
+      );
+    }
     return (
       <div className="shop-layout">
         <div className="container">
@@ -216,6 +238,14 @@ export default function ProductPage() {
                 >
                   {product.inStock ? 'Add to Bag' : 'Out of Stock'}
                 </button>
+                <a
+                  className="btn btn--outline product-actions__wa"
+                  href={getProductOrderLink(product)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Order on WhatsApp
+                </a>
               </div>
 
               <p className="product-info__stock">
@@ -229,6 +259,7 @@ export default function ProductPage() {
 
               {/* Accordions */}
               <div className="accordions">
+                {product.keyIngredients.length > 0 && (
                 <div className="accordion">
                   <button
                     type="button"
@@ -253,7 +284,9 @@ export default function ProductPage() {
                     </div>
                   )}
                 </div>
+                )}
 
+                {product.benefits.length > 0 && (
                 <div className="accordion">
                   <button
                     type="button"
@@ -278,7 +311,9 @@ export default function ProductPage() {
                     </div>
                   )}
                 </div>
+                )}
 
+                {product.howToUse && (
                 <div className="accordion">
                   <button
                     type="button"
@@ -299,7 +334,9 @@ export default function ProductPage() {
                     </div>
                   )}
                 </div>
+                )}
 
+                {(product.skinTypes.length > 0 || product.concerns.length > 0) && (
                 <div className="accordion">
                   <button
                     type="button"
@@ -331,6 +368,7 @@ export default function ProductPage() {
                     </div>
                   )}
                 </div>
+                )}
 
                 {product.precaution && (
                   <div className="accordion">

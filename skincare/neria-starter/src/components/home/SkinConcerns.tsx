@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { skinConcerns, getProductsByConcern } from '../../data/products';
+import { skinConcerns } from '../../data/products';
+import { useCatalogue } from '../../lib/catalogue';
 import { formatPrice } from '../../utils/currency';
 
 export default function SkinConcerns() {
   const [openSlug, setOpenSlug] = useState<string | null>(skinConcerns[0].slug);
+  // Subscribes this section to the live catalogue so the panels fill in
+  // once store_products resolves, without refetching anything.
+  const { products: liveProducts, status: catalogueStatus } = useCatalogue();
 
   const toggle = (slug: string) => {
     setOpenSlug((prev) => (prev === slug ? null : slug));
@@ -29,7 +33,7 @@ export default function SkinConcerns() {
 
           <div className="concerns-list reveal reveal-delay-1">
             {skinConcerns.map((concern, index) => {
-              const products = getProductsByConcern(concern.slug);
+              const matched = liveProducts.filter((p) => p.concerns.includes(concern.slug as never));
               const isOpen = openSlug === concern.slug;
               const panelId = `concern-panel-${concern.slug}`;
               const btnId = `concern-btn-${concern.slug}`;
@@ -61,10 +65,10 @@ export default function SkinConcerns() {
                       role="region"
                       aria-labelledby={btnId}
                     >
-                      {products.length > 0 ? (
+                      {matched.length > 0 ? (
                         <>
                           <div className="concern-panel__products">
-                            {products.map((p) => (
+                            {matched.map((p) => (
                               <Link
                                 key={p.id}
                                 to={`/product/${p.slug}`}
@@ -81,7 +85,11 @@ export default function SkinConcerns() {
                         </>
                       ) : (
                         <p className="concern-panel__empty">
-                          No products are currently matched to this concern. Check back soon.
+                          {catalogueStatus === 'loading'
+                            ? 'Loading products…'
+                            : catalogueStatus === 'error'
+                              ? 'Products could not be loaded just now. Refresh to try again.'
+                              : 'No products are currently matched to this concern. Check back soon.'}
                         </p>
                       )}
                     </div>

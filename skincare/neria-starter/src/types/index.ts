@@ -47,6 +47,10 @@ export interface Product {
   precaution?: string;
   variants?: ProductVariant[];
   inStock: boolean;
+  /** Raw store_products.stock_status, e.g. in_stock | low_stock | out_of_stock */
+  stockStatus?: string;
+  /** Human label for the stock state, e.g. "In stock" */
+  stockLabel?: string;
   featured: boolean;
   collections: string[]; // e.g. ['morning-essentials', 'new-arrivals']
 }

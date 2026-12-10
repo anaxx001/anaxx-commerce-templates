@@ -60,6 +60,26 @@ export function buildWhatsAppMessage({ customer, items, subtotal }: OrderPayload
   return parts.join('\n');
 }
 
+/**
+ * Short, single-product message used by the card and product-page order links.
+ * Product name and price are prefilled so the vendor never has to ask.
+ */
+export function buildProductOrderMessage(product: {
+  name: string;
+  price: number;
+  stockLabel?: string;
+}): string {
+  const parts: string[] = [];
+  parts.push(`Hello ${brand.name}, I'd like to order the ${product.name} (${formatPrice(product.price)}).`);
+  parts.push('');
+  parts.push('Please confirm availability and delivery.');
+  return parts.join('\n');
+}
+
+export function getProductOrderLink(product: { name: string; price: number; stockLabel?: string }): string {
+  return getWhatsAppLink(buildProductOrderMessage(product));
+}
+
 export function buildWhatsAppUrl(message: string): string {
   const phone = contact.whatsappNumber.replace(/[^0-9]/g, '');
   const encoded = encodeURIComponent(message);

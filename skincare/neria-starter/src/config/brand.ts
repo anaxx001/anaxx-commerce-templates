@@ -6,45 +6,47 @@
  * Changes here propagate across the entire storefront.
  */
 
+import { storeConfig } from './store-config';
+
+/**
+ * Brand identity is derived from store-config.ts — that file is the
+ * only place a store-specific value (name, WhatsApp number, currency,
+ * palette, logo, slug) should be written. Everything below is copy
+ * and layout content for this template.
+ */
 export const brand = {
-  name: 'NÉRIA SKIN',
-  legalName: 'NÉRIA SKIN',
-  tagline: 'Premium contemporary skincare',
-  shortDescription:
-    'Thoughtfully selected skincare essentials for a routine that feels as good as it looks.',
+  name: storeConfig.name,
+  legalName: storeConfig.legalName,
+  wordmark: storeConfig.wordmark,
+  wordmarkAccent: storeConfig.wordmarkAccent,
+  tagline: storeConfig.tagline,
+  shortDescription: storeConfig.shortDescription,
   longDescription:
     'NÉRIA SKIN is a premium contemporary skincare destination offering thoughtfully selected essentials for everyday rituals. We believe caring for your skin should feel calm, considered, and beautifully personal.',
-  /** Canonical site URL (used for SEO metadata). Update when deploying. */
-  siteUrl: 'https://neriaskin.com',
+  /** Canonical site URL (used for SEO metadata). */
+  siteUrl: storeConfig.siteUrl,
   /** Locale / currency */
-  currency: 'NGN' as const,
-  currencySymbol: '₦',
-  locale: 'en-NG',
+  currency: storeConfig.currency,
+  currencySymbol: storeConfig.currencySymbol,
+  locale: storeConfig.locale,
+  logo: storeConfig.logo,
+  logoAlt: storeConfig.logoAlt,
 };
 
 export const contact = {
-  /**
-   * WhatsApp number in international format, digits only (no +, no spaces).
-   * REPLACE THIS with the real vendor WhatsApp number before going live.
-   * Example for a Nigerian number: 2348012345678
-   */
-  whatsappNumber: '2348000000000',
+  /** WhatsApp number in international format, digits only (no +, no spaces). */
+  whatsappNumber: storeConfig.whatsappNumber,
   /** Display-friendly phone number shown on the site */
-  phoneDisplay: '+234 800 000 0000',
-  email: 'hello@neriaskin.com',
-  address: 'Lagos, Nigeria',
+  phoneDisplay: storeConfig.whatsappDisplay,
+  email: storeConfig.email,
+  address: storeConfig.address,
   /** Business hours shown on contact page */
-  hours: 'Monday – Saturday, 9:00 AM – 6:00 PM (WAT)',
+  hours: storeConfig.hours,
   /** Short note shown near WhatsApp CTA */
-  whatsappNote: 'Orders are confirmed manually via WhatsApp during business hours.',
+  whatsappNote: storeConfig.whatsappNote,
 };
 
-export const social = {
-  instagram: 'https://www.instagram.com/neriaskin',
-  facebook: 'https://www.facebook.com/neriaskin',
-  x: 'https://x.com/neriaskin',
-  tiktok: 'https://www.tiktok.com/@neriaskin',
-};
+export const social = storeConfig.social;
 
 export const announcement = {
   /** Set to false to hide the announcement bar entirely */

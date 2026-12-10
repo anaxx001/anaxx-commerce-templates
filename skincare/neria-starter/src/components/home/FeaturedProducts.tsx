@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
-import { getFeaturedProducts } from '../../data/products';
+import { useCatalogue } from '../../lib/catalogue';
+import { CatalogueGate } from '../catalogue/CatalogueStates';
 import ProductCard from '../product/ProductCard';
 
 export default function FeaturedProducts() {
-  const featured = getFeaturedProducts();
+  const { products, status, error, reload } = useCatalogue();
+  const featured = products.slice(0, 4);
 
   return (
     <section className="section section--white" aria-labelledby="featured-heading">
@@ -26,11 +28,13 @@ export default function FeaturedProducts() {
           </Link>
         </div>
 
-        <div className="product-grid">
-          {featured.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        <CatalogueGate status={status} error={error} reload={reload} isEmpty={products.length === 0}>
+          <div className="product-grid">
+            {featured.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </CatalogueGate>
       </div>
     </section>
   );

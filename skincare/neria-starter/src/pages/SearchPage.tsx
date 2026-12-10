@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { products, categories } from '../data/products';
+import { categories } from '../data/products';
+import type { Product } from '../types';
+import { useCatalogue } from '../lib/catalogue';
+import { CatalogueGate } from '../components/catalogue/CatalogueStates';
 import ProductCard from '../components/product/ProductCard';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-function matchesQuery(product: typeof products[number], q: string): boolean {
+function matchesQuery(product: Product, q: string): boolean {
   const hay = [
     product.name,
     product.categoryLabel,
@@ -26,6 +29,7 @@ export default function SearchPage() {
   const [params, setParams] = useSearchParams();
   const qParam = params.get('q') || '';
   const [input, setInput] = useState(qParam);
+  const { products, status, error, reload } = useCatalogue();
 
   useEffect(() => {
     setInput(qParam);
@@ -42,7 +46,7 @@ export default function SearchPage() {
     const q = qParam.trim().toLowerCase();
     if (!q) return [];
     return products.filter((p) => matchesQuery(p, q));
-  }, [qParam]);
+  }, [qParam, products]);
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -99,6 +103,7 @@ export default function SearchPage() {
 
       <div className="shop-layout">
         <div className="container">
+          <CatalogueGate status={status} error={error} reload={reload} skeletonCount={4}>
           {!hasQuery ? (
             <div>
               <p style={{ fontSize: '0.88rem', color: '#666A66', marginBottom: '24px' }}>
@@ -150,6 +155,7 @@ export default function SearchPage() {
               )}
             </>
           )}
+          </CatalogueGate>
         </div>
       </div>
     </>
