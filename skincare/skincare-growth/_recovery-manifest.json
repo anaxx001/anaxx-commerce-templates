@@ -1,0 +1,38 @@
+{
+ "base": "https://neria-skin-growth.pages.dev/",
+ "files": 6,
+ "bytes": 349082,
+ "manifest": [
+  {
+   "path": "assets/index-D2RHe2sF.js",
+   "bytes": 276831,
+   "sha256": "d9362f6cf389d0d8fd6a62a79b3a06c1cd17eef60f151f4f42b995bfd58b4cdd"
+  },
+  {
+   "path": "assets/index-DcENprGH.css",
+   "bytes": 67003,
+   "sha256": "2b2e904873f9db6955f4baa8461d184333d828a1365d30e92102a215bab121d0"
+  },
+  {
+   "path": "favicon.svg",
+   "bytes": 339,
+   "sha256": "bd13c399cd99abe8197bbface1f7c1f15e6ac13754ba967c94719a36a1f71a89"
+  },
+  {
+   "path": "favicon.svg",
+   "bytes": 339,
+   "sha256": "bd13c399cd99abe8197bbface1f7c1f15e6ac13754ba967c94719a36a1f71a89"
+  },
+  {
+   "path": "images/placeholder.svg",
+   "bytes": 2285,
+   "sha256": "a1633eb33ee78500b8a14c414e94d524eeef8df11c62c726a6d7f7b6d01a6fda"
+  },
+  {
+   "path": "index.html",
+   "bytes": 2285,
+   "sha256": "a1633eb33ee78500b8a14c414e94d524eeef8df11c62c726a6d7f7b6d01a6fda"
+  }
+ ],
+ "errors": []
+}

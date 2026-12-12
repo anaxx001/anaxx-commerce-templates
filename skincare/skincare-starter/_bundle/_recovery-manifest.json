@@ -1,0 +1,28 @@
+{
+ "base": "https://neria-skin-starter.pages.dev/",
+ "files": 4,
+ "bytes": 339065,
+ "manifest": [
+  {
+   "path": "assets/index-BjJSTbhp.js",
+   "bytes": 273203,
+   "sha256": "c2e953224984e7540023ad3081614bbbe4de3279f35c05a1bc461c9b59aa943c"
+  },
+  {
+   "path": "assets/index-bA9e28IJ.css",
+   "bytes": 63238,
+   "sha256": "79caaddcac266ca1621ba1160bbd9d61d9a0de975fc0720b04ee29a1ae9ba807"
+  },
+  {
+   "path": "favicon.svg",
+   "bytes": 339,
+   "sha256": "bd13c399cd99abe8197bbface1f7c1f15e6ac13754ba967c94719a36a1f71a89"
+  },
+  {
+   "path": "index.html",
+   "bytes": 2285,
+   "sha256": "38b5758fdf6677ea475492b5463c70ad9528ead7c57e1c5dd66f2158cb820d91"
+  }
+ ],
+ "errors": []
+}
