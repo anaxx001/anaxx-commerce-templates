@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - ".github/workflows/import-wig-growth.yml"
+      - "wig/.import-wig-growth-trigger"
 permissions:
   contents: write
 jobs:
@@ -18,9 +19,9 @@ jobs:
           set -euo pipefail
           mkdir -p wig/wig-growth
           unzip -oq "wig/ANAXX-WIGS-HAIR-GROWTH-MASTER-TEMPLATE-UPDATED-2026-12-14.zip" -d wig/wig-growth
-          rm -f .github/workflows/import-wig-growth.yml
+          rm -f .github/workflows/import-wig-growth.yml wig/.import-wig-growth-trigger
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add wig/wig-growth .github/workflows/import-wig-growth.yml
+          git add -A wig/wig-growth .github/workflows/import-wig-growth.yml wig/.import-wig-growth-trigger
           git commit -m "Add wig growth master template"
           git push origin HEAD:main
