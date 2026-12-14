@@ -17,6 +17,7 @@ jobs:
       - name: Extract template into destination
         run: |
           set -euo pipefail
+          rm -f wig/wig-growth
           mkdir -p wig/wig-growth
           unzip -oq "wig/ANAXX-WIGS-HAIR-GROWTH-MASTER-TEMPLATE-UPDATED-2026-12-14.zip" -d wig/wig-growth
           rm -f .github/workflows/import-wig-growth.yml wig/.import-wig-growth-trigger
