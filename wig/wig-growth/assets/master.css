@@ -689,3 +689,80 @@ img.fallback {
 .filter-toggle {
   border-radius: 999px;
 }
+
+
+/* Desktop hero: match the proven Wig Starter image-led treatment.
+   Keep the Growth-specific compact campaign layout intact below 900px. */
+@media (min-width: 900px) {
+  .hero {
+    justify-content: flex-end;
+    min-height: min(calc(100svh - var(--header-h) - var(--announce-h)), 900px);
+    max-height: 940px;
+    background: var(--espresso);
+    color: var(--ivory);
+  }
+  .hero__media {
+    inset: 0;
+    width: auto;
+    right: 0;
+    background: var(--espresso);
+    mask-image: none;
+  }
+  .hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1);
+    opacity: 1;
+  }
+  .hero__veil {
+    background:
+      linear-gradient(180deg, #140d0c8c, #140d0c1a 32%, #140d0c80 68%, #140d0ce0),
+      linear-gradient(90deg, #140d0c6b, #140d0c00 62%);
+  }
+  .hero__content {
+    max-width: 760px;
+    padding-top: clamp(4rem, 22vh, 9rem);
+    padding-bottom: clamp(1.5rem, 4vh, 2.5rem);
+  }
+  .hero__eyebrow {
+    color: #faf6f0db;
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+  }
+  .hero__title {
+    max-width: none;
+    font-size: clamp(3.4rem, 7vw, 5.4rem);
+    line-height: 0.94;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .hero__line--em,
+  .hero__line:last-child {
+    color: var(--beige);
+    font-style: italic;
+  }
+  .hero__support {
+    max-width: 46ch;
+    color: #faf6f0d6;
+    font-size: 1.02rem;
+    line-height: 1.7;
+  }
+  .hero__ctas {
+    max-width: none;
+    gap: 0.6rem;
+  }
+  .hero__ctas .btn {
+    min-height: 50px;
+    width: auto;
+    min-width: 210px;
+    padding-inline: 1.6rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+  }
+  .hero__ctas .btn--ghost {
+    color: var(--ivory);
+  }
+}
